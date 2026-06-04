@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Corrida da Matéria</title>
+<style>
+body{
+    font-family:Arial;
+    text-align:center;
+    background:#87CEEB;
+}
+#pista{
+    width:80%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+button{
+    display:block;
+    width:300px;
+    margin:10px auto;
+    padding:10px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div id="pista">
+<h1>🏁 Corrida das Transformações da Matéria 🏁</h1>
+
+<h2 id="vidas">❤️❤️❤️</h2>
+
+<pre id="corrida">
+🚗
+🚙
+</pre>
+
+<h3 id="pergunta"></h3>
+
+<div id="opcoes"></div>
+
+</div>
+
+<script>
+
+let vidas = 3;
+let jogador = 0;
+let rival = 0;
+
+const perguntas = [
+{
+p:"Quando o gelo derrete ocorre:",
+o:["Evaporação","Fusão","Condensação"],
+r:1
+},
+{
+p:"Quando a água vira vapor:",
+o:["Solidificação","Fusão","Evaporação"],
+r:2
+},
+{
+p:"Quando o vapor vira líquido:",
+o:["Condensação","Sublimação","Solidificação"],
+r:0
+},
+{
+p:"Quando a água vira gelo:",
+o:["Solidificação","Fusão","Evaporação"],
+r:0
+},
+{
+p:"Passagem do sólido para gasoso:",
+o:["Sublimação","Fusão","Condensação"],
+r:0
+}
+];
+
+let atual = 0;
+
+function atualizarCorrida(){
+document.getElementById("corrida").textContent =
+"🚗" + "=".repeat(jogador) + "🏁\n" +
+"🚙" + "=".repeat(rival) + "🏁";
+}
+
+function carregar(){
+
+if(vidas <= 0){
+document.body.innerHTML =
+"<h1>💀 GAME OVER</h1>";
+return;
+}
+
+if(jogador >= 20){
+document.body.innerHTML =
+"<h1>🏆 VOCÊ VENCEU A CORRIDA!</h1>";
+return;
+}
+
+if(rival >= 20){
+document.body.innerHTML =
+"<h1>😢 O RIVAL VENCEU!</h1>";
+return;
+}
+
+if(atual >= perguntas.length){
+atual = 0;
+}
+
+let q = perguntas[atual];
+
+document.getElementById("pergunta").textContent = q.p;
+
+let opcoes = document.getElementById("opcoes");
+opcoes.innerHTML = "";
+
+q.o.forEach((texto,i)=>{
+
+let btn = document.createElement("button");
+btn.textContent = texto;
+
+btn.onclick = ()=>{
+
+if(i === q.r){
+jogador += 4;
+alert("✅ Acertou!");
+}else{
+vidas--;
+rival += 2;
+alert("❌ Errou!");
+}
+
+document.getElementById("vidas").textContent =
+"❤️".repeat(vidas);
+
+atual++;
+
+atualizarCorrida();
+carregar();
+
+};
+
+opcoes.appendChild(btn);
+
+});
+
+}
+
+atualizarCorrida();
+carregar();
+
+</script>
+
+</body>
+</html>
